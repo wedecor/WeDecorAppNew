@@ -2,7 +2,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../domain/enquiry.dart';
 import '../domain/enquiry_failure.dart';
+import '../domain/activity_log.dart';
 import '../infrastructure/firestore_enquiry_repo.dart';
+import '../infrastructure/activity_log_repo.dart';
 import '../../auth/application/auth_controller.dart';
 
 part 'enquiry_controller.g.dart';
@@ -20,6 +22,7 @@ class EnquiryController extends _$EnquiryController {
 
     try {
       final repo = ref.read(firestoreEnquiryRepoProvider);
+      final activityRepo = ref.read(activityLogRepoProvider);
       final authState = ref.read(authControllerProvider);
       
       if (authState == null) {
@@ -34,7 +37,16 @@ class EnquiryController extends _$EnquiryController {
         updatedAt: DateTime.now(),
       );
 
-      await repo.createEnquiry(enquiryWithUser);
+      final createdEnquiry = await repo.createEnquiry(enquiryWithUser);
+      
+      // Log activity
+      await activityRepo.logActivity(
+        enquiryId: createdEnquiry.id,
+        action: const ActivityLogAction.created(),
+        actorId: authState.id,
+        actorName: authState.displayName ?? authState.email,
+      );
+
       state = const EnquiryState.success();
     } on EnquiryFailure catch (failure) {
       state = EnquiryState.failure(failure);
@@ -48,8 +60,25 @@ class EnquiryController extends _$EnquiryController {
 
     try {
       final repo = ref.read(firestoreEnquiryRepoProvider);
+      final activityRepo = ref.read(activityLogRepoProvider);
+      final authState = ref.read(authControllerProvider);
+      
+      if (authState == null) {
+        state = const EnquiryState.failure(EnquiryFailure.permissionDenied());
+        return;
+      }
+
       final updatedEnquiry = enquiry.copyWith(updatedAt: DateTime.now());
       await repo.updateEnquiry(updatedEnquiry);
+      
+      // Log activity
+      await activityRepo.logActivity(
+        enquiryId: enquiry.id,
+        action: const ActivityLogAction.updated(),
+        actorId: authState.id,
+        actorName: authState.displayName ?? authState.email,
+      );
+
       state = const EnquiryState.success();
     } on EnquiryFailure catch (failure) {
       state = EnquiryState.failure(failure);
@@ -77,7 +106,24 @@ class EnquiryController extends _$EnquiryController {
 
     try {
       final repo = ref.read(firestoreEnquiryRepoProvider);
+      final activityRepo = ref.read(activityLogRepoProvider);
+      final authState = ref.read(authControllerProvider);
+      
+      if (authState == null) {
+        state = const EnquiryState.failure(EnquiryFailure.permissionDenied());
+        return;
+      }
+
       await repo.assignEnquiry(enquiryId, userId, userName);
+      
+      // Log activity
+      await activityRepo.logActivity(
+        enquiryId: enquiryId,
+        action: ActivityLogAction.assigned(userName),
+        actorId: authState.id,
+        actorName: authState.displayName ?? authState.email,
+      );
+
       state = const EnquiryState.success();
     } on EnquiryFailure catch (failure) {
       state = EnquiryState.failure(failure);
@@ -86,12 +132,68 @@ class EnquiryController extends _$EnquiryController {
     }
   }
 
+  Future<void> unassignEnquiry(String enquiryId) async {
+    state = const EnquiryState.submitting();
+
+    try {
+      final repo = ref.read(firestoreEnquiryRepoProvider);
+      final activityRepo = ref.read(activityLogRepoProvider);
+      final authState = ref.read(authControllerProvider);
+      
+      if (authState == null) {
+        state = const EnquiryState.failure(EnquiryFailure.permissionDenied());
+        return;
+      }
+
+      // Get current enquiry to get assignee name
+      final enquiry = await repo.getEnquiry(enquiryId);
+      final previousAssigneeName = enquiry?.assignedToName ?? 'Unknown';
+
+      await repo.unassignEnquiry(enquiryId);
+      
+      // Log activity
+      await activityRepo.logActivity(
+        enquiryId: enquiryId,
+        action: ActivityLogAction.unassigned(previousAssigneeName),
+        actorId: authState.id,
+        actorName: authState.displayName ?? authState.email,
+      );
+
+      state = const EnquiryState.success();
+    } on EnquiryFailure catch (failure) {
+      state = EnquiryState.failure(failure);
+    } catch (e) {
+      state = EnquiryState.failure(EnquiryFailure.unknown('Failed to unassign enquiry: $e'));
+    }
+  }
+
   Future<void> updateStatus(String enquiryId, String status) async {
     state = const EnquiryState.submitting();
 
     try {
       final repo = ref.read(firestoreEnquiryRepoProvider);
+      final activityRepo = ref.read(activityLogRepoProvider);
+      final authState = ref.read(authControllerProvider);
+      
+      if (authState == null) {
+        state = const EnquiryState.failure(EnquiryFailure.permissionDenied());
+        return;
+      }
+
+      // Get current enquiry to get old status
+      final enquiry = await repo.getEnquiry(enquiryId);
+      final oldStatus = enquiry?.status ?? 'unknown';
+
       await repo.updateEnquiryStatus(enquiryId, status);
+      
+      // Log activity
+      await activityRepo.logActivity(
+        enquiryId: enquiryId,
+        action: ActivityLogAction.statusChanged(oldStatus, status),
+        actorId: authState.id,
+        actorName: authState.displayName ?? authState.email,
+      );
+
       state = const EnquiryState.success();
     } on EnquiryFailure catch (failure) {
       state = EnquiryState.failure(failure);
@@ -139,6 +241,18 @@ Stream<List<Enquiry>> assignedEnquiries(AssignedEnquiriesRef ref) {
 Stream<List<Enquiry>> enquiriesByStatus(EnquiriesByStatusRef ref, String status) {
   final repo = ref.watch(firestoreEnquiryRepoProvider);
   return repo.getEnquiriesByStatus(status);
+}
+
+@riverpod
+Future<Enquiry?> enquiryById(EnquiryByIdRef ref, String id) async {
+  final repo = ref.watch(firestoreEnquiryRepoProvider);
+  return await repo.getEnquiry(id);
+}
+
+@riverpod
+Stream<List<ActivityLog>> activityLogs(ActivityLogsRef ref, String enquiryId) {
+  final repo = ref.watch(activityLogRepoProvider);
+  return repo.getActivityLogs(enquiryId);
 }
 
 @freezed

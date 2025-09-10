@@ -6,6 +6,7 @@ import '../../features/admin/presentation/admin_home_screen.dart';
 import '../../features/staff/presentation/staff_home_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/enquiries/presentation/screens/enquiry_list_screen.dart';
+import '../../features/enquiries/presentation/screens/enquiry_detail_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -73,6 +74,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/enquiry/:id',
+        name: 'enquiry-detail',
+        builder: (context, state) {
+          final enquiryId = state.pathParameters['id']!;
+          return EnquiryDetailScreen(enquiryId: enquiryId);
+        },
       ),
     ],
   );

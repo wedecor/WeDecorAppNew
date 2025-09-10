@@ -200,7 +200,247 @@ class _EnquiriesByStatusProviderElement
   String get status => (origin as EnquiriesByStatusProvider).status;
 }
 
-String _$enquiryControllerHash() => r'63e9d9038308796f76a11bd20cd09bdfcdec5d24';
+String _$enquiryByIdHash() => r'b3afb17f0243e535a4dbcce0c7cca5b7cbe1e9ce';
+
+/// See also [enquiryById].
+@ProviderFor(enquiryById)
+const enquiryByIdProvider = EnquiryByIdFamily();
+
+/// See also [enquiryById].
+class EnquiryByIdFamily extends Family<AsyncValue<Enquiry?>> {
+  /// See also [enquiryById].
+  const EnquiryByIdFamily();
+
+  /// See also [enquiryById].
+  EnquiryByIdProvider call(String id) {
+    return EnquiryByIdProvider(id);
+  }
+
+  @override
+  EnquiryByIdProvider getProviderOverride(
+    covariant EnquiryByIdProvider provider,
+  ) {
+    return call(provider.id);
+  }
+
+  static const Iterable<ProviderOrFamily>? _dependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
+
+  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
+      _allTransitiveDependencies;
+
+  @override
+  String? get name => r'enquiryByIdProvider';
+}
+
+/// See also [enquiryById].
+class EnquiryByIdProvider extends AutoDisposeFutureProvider<Enquiry?> {
+  /// See also [enquiryById].
+  EnquiryByIdProvider(String id)
+    : this._internal(
+        (ref) => enquiryById(ref as EnquiryByIdRef, id),
+        from: enquiryByIdProvider,
+        name: r'enquiryByIdProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$enquiryByIdHash,
+        dependencies: EnquiryByIdFamily._dependencies,
+        allTransitiveDependencies: EnquiryByIdFamily._allTransitiveDependencies,
+        id: id,
+      );
+
+  EnquiryByIdProvider._internal(
+    super._createNotifier, {
+    required super.name,
+    required super.dependencies,
+    required super.allTransitiveDependencies,
+    required super.debugGetCreateSourceHash,
+    required super.from,
+    required this.id,
+  }) : super.internal();
+
+  final String id;
+
+  @override
+  Override overrideWith(
+    FutureOr<Enquiry?> Function(EnquiryByIdRef provider) create,
+  ) {
+    return ProviderOverride(
+      origin: this,
+      override: EnquiryByIdProvider._internal(
+        (ref) => create(ref as EnquiryByIdRef),
+        from: from,
+        name: null,
+        dependencies: null,
+        allTransitiveDependencies: null,
+        debugGetCreateSourceHash: null,
+        id: id,
+      ),
+    );
+  }
+
+  @override
+  AutoDisposeFutureProviderElement<Enquiry?> createElement() {
+    return _EnquiryByIdProviderElement(this);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is EnquiryByIdProvider && other.id == id;
+  }
+
+  @override
+  int get hashCode {
+    var hash = _SystemHash.combine(0, runtimeType.hashCode);
+    hash = _SystemHash.combine(hash, id.hashCode);
+
+    return _SystemHash.finish(hash);
+  }
+}
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+mixin EnquiryByIdRef on AutoDisposeFutureProviderRef<Enquiry?> {
+  /// The parameter `id` of this provider.
+  String get id;
+}
+
+class _EnquiryByIdProviderElement
+    extends AutoDisposeFutureProviderElement<Enquiry?>
+    with EnquiryByIdRef {
+  _EnquiryByIdProviderElement(super.provider);
+
+  @override
+  String get id => (origin as EnquiryByIdProvider).id;
+}
+
+String _$activityLogsHash() => r'29a36127af0a76eca1e30594e594d8fd86c03836';
+
+/// See also [activityLogs].
+@ProviderFor(activityLogs)
+const activityLogsProvider = ActivityLogsFamily();
+
+/// See also [activityLogs].
+class ActivityLogsFamily extends Family<AsyncValue<List<ActivityLog>>> {
+  /// See also [activityLogs].
+  const ActivityLogsFamily();
+
+  /// See also [activityLogs].
+  ActivityLogsProvider call(String enquiryId) {
+    return ActivityLogsProvider(enquiryId);
+  }
+
+  @override
+  ActivityLogsProvider getProviderOverride(
+    covariant ActivityLogsProvider provider,
+  ) {
+    return call(provider.enquiryId);
+  }
+
+  static const Iterable<ProviderOrFamily>? _dependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
+
+  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
+
+  @override
+  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
+      _allTransitiveDependencies;
+
+  @override
+  String? get name => r'activityLogsProvider';
+}
+
+/// See also [activityLogs].
+class ActivityLogsProvider
+    extends AutoDisposeStreamProvider<List<ActivityLog>> {
+  /// See also [activityLogs].
+  ActivityLogsProvider(String enquiryId)
+    : this._internal(
+        (ref) => activityLogs(ref as ActivityLogsRef, enquiryId),
+        from: activityLogsProvider,
+        name: r'activityLogsProvider',
+        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+            ? null
+            : _$activityLogsHash,
+        dependencies: ActivityLogsFamily._dependencies,
+        allTransitiveDependencies:
+            ActivityLogsFamily._allTransitiveDependencies,
+        enquiryId: enquiryId,
+      );
+
+  ActivityLogsProvider._internal(
+    super._createNotifier, {
+    required super.name,
+    required super.dependencies,
+    required super.allTransitiveDependencies,
+    required super.debugGetCreateSourceHash,
+    required super.from,
+    required this.enquiryId,
+  }) : super.internal();
+
+  final String enquiryId;
+
+  @override
+  Override overrideWith(
+    Stream<List<ActivityLog>> Function(ActivityLogsRef provider) create,
+  ) {
+    return ProviderOverride(
+      origin: this,
+      override: ActivityLogsProvider._internal(
+        (ref) => create(ref as ActivityLogsRef),
+        from: from,
+        name: null,
+        dependencies: null,
+        allTransitiveDependencies: null,
+        debugGetCreateSourceHash: null,
+        enquiryId: enquiryId,
+      ),
+    );
+  }
+
+  @override
+  AutoDisposeStreamProviderElement<List<ActivityLog>> createElement() {
+    return _ActivityLogsProviderElement(this);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ActivityLogsProvider && other.enquiryId == enquiryId;
+  }
+
+  @override
+  int get hashCode {
+    var hash = _SystemHash.combine(0, runtimeType.hashCode);
+    hash = _SystemHash.combine(hash, enquiryId.hashCode);
+
+    return _SystemHash.finish(hash);
+  }
+}
+
+@Deprecated('Will be removed in 3.0. Use Ref instead')
+// ignore: unused_element
+mixin ActivityLogsRef on AutoDisposeStreamProviderRef<List<ActivityLog>> {
+  /// The parameter `enquiryId` of this provider.
+  String get enquiryId;
+}
+
+class _ActivityLogsProviderElement
+    extends AutoDisposeStreamProviderElement<List<ActivityLog>>
+    with ActivityLogsRef {
+  _ActivityLogsProviderElement(super.provider);
+
+  @override
+  String get enquiryId => (origin as ActivityLogsProvider).enquiryId;
+}
+
+String _$enquiryControllerHash() => r'a6a1001418a46c26c1fedf79287ddaea82b1df71';
 
 /// See also [EnquiryController].
 @ProviderFor(EnquiryController)

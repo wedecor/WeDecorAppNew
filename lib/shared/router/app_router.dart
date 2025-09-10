@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../features/auth/presentation/login_screen.dart';
+import '../../features/admin/presentation/admin_home_screen.dart';
+import '../../features/staff/presentation/staff_home_screen.dart';
+import '../../features/auth/application/auth_controller.dart';
+
+final appRouterProvider = Provider<GoRouter>((ref) {
+  return GoRouter(
+    initialLocation: '/login',
+    redirect: (context, state) {
+      final authState = ref.read(authControllerProvider);
+      
+      // If user is logged in, redirect to appropriate home based on role
+      if (authState != null) {
+        if (authState.isAdmin) {
+          return '/admin';
+        } else if (authState.isStaff) {
+          return '/staff';
+        }
+      }
+      
+      // Default to login if not authenticated
+      return '/login';
+    },
+    routes: [
+      GoRoute(
+        path: '/login',
+        name: 'login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/admin',
+        name: 'admin',
+        builder: (context, state) => const AdminHomeScreen(),
+        redirect: (context, state) {
+          final authState = ref.read(authControllerProvider);
+          
+          // Check if user has admin access
+          if (authState?.isAdmin != true) {
+            return '/staff'; // Redirect staff to staff home
+          }
+          return null;
+        },
+      ),
+      GoRoute(
+        path: '/staff',
+        name: 'staff',
+        builder: (context, state) => const StaffHomeScreen(),
+      ),
+    ],
+  );
+});

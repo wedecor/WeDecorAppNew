@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../auth/application/auth_controller.dart';
+import '../../notifications/presentation/widgets/notification_bell.dart';
 import '../../auth/infrastructure/firebase_auth_repo.dart';
 
 class AdminHomeScreen extends ConsumerWidget {
@@ -19,6 +20,7 @@ class AdminHomeScreen extends ConsumerWidget {
         backgroundColor: colorScheme.primaryContainer,
         foregroundColor: colorScheme.onPrimaryContainer,
         actions: [
+          const NotificationBell(),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: () async {

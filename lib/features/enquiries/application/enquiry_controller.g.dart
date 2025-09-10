@@ -440,7 +440,7 @@ class _ActivityLogsProviderElement
   String get enquiryId => (origin as ActivityLogsProvider).enquiryId;
 }
 
-String _$enquiryControllerHash() => r'a6a1001418a46c26c1fedf79287ddaea82b1df71';
+String _$enquiryControllerHash() => r'e1a4850e43bfd882d9060826a85b11c9354ed15b';
 
 /// See also [EnquiryController].
 @ProviderFor(EnquiryController)

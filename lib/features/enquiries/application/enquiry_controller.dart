@@ -6,6 +6,7 @@ import '../domain/activity_log.dart';
 import '../infrastructure/firestore_enquiry_repo.dart';
 import '../infrastructure/activity_log_repo.dart';
 import '../../auth/application/auth_controller.dart';
+import '../../notifications/infrastructure/notification_repo.dart';
 
 part 'enquiry_controller.g.dart';
 part 'enquiry_controller.freezed.dart';
@@ -45,6 +46,15 @@ class EnquiryController extends _$EnquiryController {
         action: const ActivityLogAction.created(),
         actorId: authState.id,
         actorName: authState.displayName ?? authState.email,
+      );
+
+      // Send notification to admins
+      final notificationRepo = ref.read(notificationRepoProvider);
+      await notificationRepo.sendNewEnquiryNotification(
+        enquiryId: createdEnquiry.id,
+        enquiryTitle: createdEnquiry.customerName,
+        customerName: createdEnquiry.customerName,
+        adminIds: [authState.id], // TODO: Get actual admin IDs
       );
 
       state = const EnquiryState.success();
@@ -124,6 +134,15 @@ class EnquiryController extends _$EnquiryController {
         actorName: authState.displayName ?? authState.email,
       );
 
+      // Send notification to assignee
+      final notificationRepo = ref.read(notificationRepoProvider);
+      await notificationRepo.sendAssignmentNotification(
+        assigneeId: userId,
+        enquiryId: enquiryId,
+        enquiryTitle: 'Enquiry ${enquiryId.substring(0, 8)}', // TODO: Get actual title
+        assignerName: authState.displayName ?? authState.email,
+      );
+
       state = const EnquiryState.success();
     } on EnquiryFailure catch (failure) {
       state = EnquiryState.failure(failure);
@@ -192,6 +211,17 @@ class EnquiryController extends _$EnquiryController {
         action: ActivityLogAction.statusChanged(oldStatus, status),
         actorId: authState.id,
         actorName: authState.displayName ?? authState.email,
+      );
+
+      // Send notification to relevant users
+      final notificationRepo = ref.read(notificationRepoProvider);
+      await notificationRepo.sendStatusChangeNotification(
+        enquiryId: enquiryId,
+        enquiryTitle: 'Enquiry ${enquiryId.substring(0, 8)}', // TODO: Get actual title
+        oldStatus: oldStatus,
+        newStatus: status,
+        changerName: authState.displayName ?? authState.email,
+        recipientIds: [authState.id], // TODO: Get actual recipient IDs
       );
 
       state = const EnquiryState.success();

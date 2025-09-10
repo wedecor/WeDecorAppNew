@@ -8,6 +8,7 @@ import '../../features/auth/application/auth_controller.dart';
 import '../../features/enquiries/presentation/screens/enquiry_list_screen.dart';
 import '../../features/enquiries/presentation/screens/enquiry_detail_screen.dart';
 import '../../features/options/presentation/screens/options_manager_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -88,6 +89,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           final enquiryId = state.pathParameters['id']!;
           return EnquiryDetailScreen(enquiryId: enquiryId);
         },
+      ),
+      GoRoute(
+        path: '/notifications',
+        name: 'notifications',
+        builder: (context, state) => const NotificationsScreen(),
       ),
     ],
   );

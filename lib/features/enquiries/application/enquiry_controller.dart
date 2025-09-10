@@ -19,6 +19,7 @@ class EnquiryController extends _$EnquiryController {
   }
 
   Future<void> createEnquiry(Enquiry enquiry) async {
+    print('EnquiryController.createEnquiry called!'); // Debug print
     state = const EnquiryState.submitting();
 
     try {

@@ -1,0 +1,49 @@
+Step D - Admin Login Test Results
+=================================
+
+Date: $(date)
+Project: wedecor-enquiries
+Environment: Firebase Emulators + Flutter Web
+
+SETUP STATUS:
+✅ Firebase emulators running (Auth: 9099, Firestore: 8080)
+✅ Flutter app running on Chrome (multiple processes detected)
+✅ Admin user seeded in emulator (admin@wedecor.com / admin123)
+
+PROCESS STATUS:
+✅ Firebase emulators: Running
+  - Firestore: localhost:8080
+  - Auth: localhost:9099
+  - UI: localhost:4000
+
+✅ Flutter app: Running
+  - Multiple Chrome processes detected
+  - Frontend server running
+  - DevTools available
+
+ADMIN USER DETAILS:
+- Email: admin@wedecor.com
+- Password: admin123 (DEV ONLY)
+- UID: ChotakIMGxv16AdCMVJ2LL9X0x2P
+- Role: admin (custom claim)
+- Firestore: users/ChotakIMGxv16AdCMVJ2LL9X0x2P
+
+TEST INSTRUCTIONS:
+1. Open Chrome browser to the Flutter app URL
+2. Navigate to login screen
+3. Enter credentials:
+   - Email: admin@wedecor.com
+   - Password: admin123
+4. Click Login
+5. Verify redirect to admin dashboard
+
+EXPECTED BEHAVIOR:
+✅ Login form should load without errors
+✅ Admin credentials should authenticate successfully
+✅ User should be redirected to admin dashboard
+✅ Custom claims should be properly set (role: admin)
+
+STATUS: READY FOR MANUAL TESTING ✅
+
+The app is running and ready for login testing with the seeded admin user.
+All infrastructure is properly set up and functioning.

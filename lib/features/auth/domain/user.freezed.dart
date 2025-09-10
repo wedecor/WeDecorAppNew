@@ -23,7 +23,8 @@ User _$UserFromJson(Map<String, dynamic> json) {
 mixin _$User {
   String get id => throw _privateConstructorUsedError;
   String get email => throw _privateConstructorUsedError;
-  String get role => throw _privateConstructorUsedError; // 'admin' or 'staff'
+  @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson)
+  UserRole get role => throw _privateConstructorUsedError;
   String? get displayName => throw _privateConstructorUsedError;
   String? get photoUrl => throw _privateConstructorUsedError;
   bool get isEmailVerified => throw _privateConstructorUsedError;
@@ -47,7 +48,7 @@ abstract class $UserCopyWith<$Res> {
   $Res call({
     String id,
     String email,
-    String role,
+    @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson) UserRole role,
     String? displayName,
     String? photoUrl,
     bool isEmailVerified,
@@ -93,7 +94,7 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
             role: null == role
                 ? _value.role
                 : role // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as UserRole,
             displayName: freezed == displayName
                 ? _value.displayName
                 : displayName // ignore: cast_nullable_to_non_nullable
@@ -131,7 +132,7 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   $Res call({
     String id,
     String email,
-    String role,
+    @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson) UserRole role,
     String? displayName,
     String? photoUrl,
     bool isEmailVerified,
@@ -174,7 +175,7 @@ class __$$UserImplCopyWithImpl<$Res>
         role: null == role
             ? _value.role
             : role // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as UserRole,
         displayName: freezed == displayName
             ? _value.displayName
             : displayName // ignore: cast_nullable_to_non_nullable
@@ -206,7 +207,7 @@ class _$UserImpl extends _User {
   const _$UserImpl({
     required this.id,
     required this.email,
-    required this.role,
+    @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson) required this.role,
     this.displayName,
     this.photoUrl,
     this.isEmailVerified = false,
@@ -222,8 +223,8 @@ class _$UserImpl extends _User {
   @override
   final String email;
   @override
-  final String role;
-  // 'admin' or 'staff'
+  @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson)
+  final UserRole role;
   @override
   final String? displayName;
   @override
@@ -293,7 +294,8 @@ abstract class _User extends User {
   const factory _User({
     required final String id,
     required final String email,
-    required final String role,
+    @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson)
+    required final UserRole role,
     final String? displayName,
     final String? photoUrl,
     final bool isEmailVerified,
@@ -309,7 +311,8 @@ abstract class _User extends User {
   @override
   String get email;
   @override
-  String get role; // 'admin' or 'staff'
+  @JsonKey(fromJson: _roleFromJson, toJson: _roleToJson)
+  UserRole get role;
   @override
   String? get displayName;
   @override

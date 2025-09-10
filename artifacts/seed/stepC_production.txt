@@ -1,0 +1,46 @@
+Step C - Production Admin Seeding Setup
+=======================================
+
+Command: npm run seed:prod
+Date: $(date)
+Project: wedecor-enquiries
+
+TEST 1 - No credentials:
+Command: npm run seed:prod
+Output:
+🌱 Starting admin user seeding for production...
+❌ Error seeding admin user: GOOGLE_APPLICATION_CREDENTIALS environment variable not set. Please set it to the path of your service account JSON file.
+
+STATUS: EXPECTED ERROR ✅
+- Script correctly requires service account credentials
+- Proper error message displayed
+
+TEST 2 - Invalid credentials:
+Command: export GOOGLE_APPLICATION_CREDENTIALS="./credentials/example-service-account.json" && npm run seed:prod
+Output:
+🌱 Starting admin user seeding for production...
+🔑 Using service account: ./credentials/example-service-account.json
+❌ Error seeding admin user: Failed to parse private key: Error: Invalid PEM formatted message.
+
+STATUS: EXPECTED ERROR ✅
+- Script correctly validates service account format
+- Proper error handling for invalid credentials
+
+SETUP COMPLETED:
+✅ Production seeding script created and tested
+✅ Setup guide created: scripts/setup_production_seeding.md
+✅ Example service account template created
+✅ .gitignore updated to exclude credentials
+✅ Error handling verified for both scenarios
+
+NEXT STEPS FOR USER:
+1. Create real service account in Firebase Console
+2. Download JSON file to ./credentials/
+3. Set GOOGLE_APPLICATION_CREDENTIALS environment variable
+4. Run: npm run seed:prod
+
+ADMIN CREDENTIALS (when seeded):
+- Email: admin@wedecor.com
+- Password: admin123 (DEV ONLY - user should change)
+- Role: admin (custom claim)
+- Firestore: users/{uid} document

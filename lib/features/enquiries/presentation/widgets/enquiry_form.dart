@@ -104,7 +104,9 @@ class _EnquiryFormState extends ConsumerState<EnquiryForm> {
   }
 
   void _handleSubmit() {
+    print('Form submit button clicked!'); // Debug print
     if (_formKey.currentState?.validate() ?? false) {
+      print('Form validation passed, creating enquiry...'); // Debug print
       final enquiry = Enquiry(
         id: widget.enquiry?.id ?? '',
         customerName: _customerNameController.text.trim(),

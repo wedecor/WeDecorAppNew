@@ -5,6 +5,7 @@ import '../../application/enquiry_controller.dart';
 import '../../domain/enquiry.dart';
 import '../widgets/enquiry_list_item.dart';
 import '../widgets/enquiry_form.dart';
+import '../../../search/presentation/screens/search_screen.dart';
 
 class EnquiryListScreen extends ConsumerWidget {
   final String title;
@@ -36,6 +37,16 @@ class EnquiryListScreen extends ConsumerWidget {
         backgroundColor: colorScheme.primaryContainer,
         foregroundColor: colorScheme.onPrimaryContainer,
         actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const SearchScreen(),
+                ),
+              );
+            },
+          ),
           if (isAdmin)
             PopupMenuButton<String>(
               onSelected: (status) {
@@ -158,6 +169,7 @@ class EnquiryListScreen extends ConsumerWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+          print('FloatingActionButton clicked!'); // Debug print
           _showCreateEnquiryDialog(context, ref);
         },
         child: const Icon(Icons.add),

@@ -23,7 +23,7 @@ final authStateChangesProvider = AutoDisposeStreamProvider<User?>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef AuthStateChangesRef = AutoDisposeStreamProviderRef<User?>;
-String _$loginControllerHash() => r'b7001958c8357fb436a5fd11c8f61589ae05ce47';
+String _$loginControllerHash() => r'a0819b025ad33dcdfbbf0ef0bb6c1fe22dc17732';
 
 /// See also [LoginController].
 @ProviderFor(LoginController)

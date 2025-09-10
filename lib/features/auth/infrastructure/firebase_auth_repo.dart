@@ -35,7 +35,7 @@ class FirebaseAuthRepo {
     return User(
       id: firebaseUser.uid,
       email: firebaseUser.email ?? '',
-      role: 'staff', // Default role, should be fetched from Firestore
+      role: UserRole.staff, // Default role, should be fetched from Firestore
       displayName: firebaseUser.displayName,
       photoUrl: firebaseUser.photoURL,
       isEmailVerified: firebaseUser.emailVerified,
@@ -49,7 +49,7 @@ class FirebaseAuthRepo {
       return User(
         id: firebaseUser.uid,
         email: firebaseUser.email ?? '',
-        role: 'staff', // Should be fetched from Firestore
+        role: UserRole.staff, // Should be fetched from Firestore
         displayName: firebaseUser.displayName,
         photoUrl: firebaseUser.photoURL,
         isEmailVerified: firebaseUser.emailVerified,

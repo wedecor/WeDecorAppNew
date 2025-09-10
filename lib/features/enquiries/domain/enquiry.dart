@@ -25,6 +25,9 @@ class Enquiry with _$Enquiry {
     required DateTime updatedAt,
     String? createdBy,
     String? createdByName,
+    String? source,
+    String? location,
+    String? notes,
   }) = _Enquiry;
 
   factory Enquiry.fromJson(Map<String, dynamic> json) => _$EnquiryFromJson(json);

@@ -1,0 +1,23 @@
+Step B - Emulator Admin Seeding Logs
+=====================================
+
+Command: npm run seed:emulator
+Date: $(date)
+Project: wedecor-enquiries
+
+OUTPUT:
+🌱 Starting admin user seeding for emulator...
+👤 Creating new user: admin@wedecor.com
+🔐 Setting admin custom claims...
+📝 Creating/updating Firestore user document...
+✅ Admin seeded in emulator: admin@wedecor.com
+📊 User UID: ChotakIMGxv16AdCMVJ2LL9X0x2P
+🔑 Custom claims set: { role: "admin" }
+📄 Firestore document: users/ChotakIMGxv16AdCMVJ2LL9X0x2P
+
+STATUS: SUCCESS ✅
+- Admin user created: admin@wedecor.com
+- Password: admin123 (DEV ONLY)
+- UID: ChotakIMGxv16AdCMVJ2LL9X0x2P
+- Custom claims: { role: "admin" }
+- Firestore document: users/ChotakIMGxv16AdCMVJ2LL9X0x2P

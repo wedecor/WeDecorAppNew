@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import '../domain/auth_failure.dart';
 import '../domain/user.dart';
 import '../infrastructure/firebase_auth_repo.dart';
+import 'auth_controller.dart';
 
 part 'login_controller.g.dart';
 part 'login_controller.freezed.dart';
@@ -28,6 +29,8 @@ class LoginController extends _$LoginController {
       );
 
       if (user != null) {
+        // Refresh the auth state after successful login
+        ref.read(authControllerProvider.notifier).refreshUser();
         state = LoginState.success(user);
       } else {
         state = const LoginState.failure(AuthFailure.unknown('Sign in failed'));

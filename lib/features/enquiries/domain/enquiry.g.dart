@@ -27,6 +27,9 @@ _$EnquiryImpl _$$EnquiryImplFromJson(Map<String, dynamic> json) =>
       updatedAt: DateTime.parse(json['updatedAt'] as String),
       createdBy: json['createdBy'] as String?,
       createdByName: json['createdByName'] as String?,
+      source: json['source'] as String?,
+      location: json['location'] as String?,
+      notes: json['notes'] as String?,
     );
 
 Map<String, dynamic> _$$EnquiryImplToJson(_$EnquiryImpl instance) =>
@@ -50,4 +53,7 @@ Map<String, dynamic> _$$EnquiryImplToJson(_$EnquiryImpl instance) =>
       'updatedAt': instance.updatedAt.toIso8601String(),
       'createdBy': instance.createdBy,
       'createdByName': instance.createdByName,
+      'source': instance.source,
+      'location': instance.location,
+      'notes': instance.notes,
     };

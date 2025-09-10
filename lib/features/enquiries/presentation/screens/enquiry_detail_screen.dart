@@ -10,6 +10,8 @@ import '../widgets/assignment_dialog.dart';
 import '../../../finance/presentation/widgets/financial_summary.dart';
 import '../../../finance/presentation/widgets/estimate_badge.dart';
 import '../../../finance/application/financial_controller.dart';
+import '../../../pdf/presentation/widgets/pdf_generation_dialog.dart';
+import '../../../pdf/presentation/widgets/pdf_documents_list.dart';
 import '../../../auth/application/auth_controller.dart';
 import '../../../auth/domain/user.dart';
 
@@ -95,6 +97,8 @@ class EnquiryDetailScreen extends ConsumerWidget {
                     _buildAssignmentCard(context, enquiry, theme, colorScheme),
                     const SizedBox(height: 16),
                     _buildFinancialSection(context, ref, enquiry, theme, colorScheme, isAdmin),
+                    const SizedBox(height: 16),
+                    _buildPdfSection(context, ref, enquiry, theme, colorScheme, isAdmin),
                     const SizedBox(height: 16),
                     _buildActivityLogSection(context, ref, enquiry, theme, colorScheme),
                   ],
@@ -527,5 +531,76 @@ class EnquiryDetailScreen extends ConsumerWidget {
         },
       );
     }
+  }
+
+  Widget _buildPdfSection(
+    BuildContext context,
+    WidgetRef ref,
+    Enquiry enquiry,
+    ThemeData theme,
+    ColorScheme colorScheme,
+    bool isAdmin,
+  ) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'PDF Documents',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (isAdmin)
+                  ElevatedButton.icon(
+                    onPressed: () => _showPdfGenerationDialog(context, ref, enquiry),
+                    icon: const Icon(Icons.add),
+                    label: const Text('Generate PDF'),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            PdfDocumentsList(enquiryId: enquiry.id),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showPdfGenerationDialog(BuildContext context, WidgetRef ref, Enquiry enquiry) {
+    // Get financial data for the enquiry
+    final financialDataAsync = ref.read(financialDataByEnquiryIdProvider(enquiry.id));
+    
+    financialDataAsync.when(
+      data: (financialData) {
+        showDialog(
+          context: context,
+          builder: (context) => PdfGenerationDialog(
+            enquiry: enquiry,
+            financialData: financialData,
+          ),
+        );
+      },
+      loading: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Loading financial data...'),
+          ),
+        );
+      },
+      error: (error, stack) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error loading financial data: $error'),
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+        );
+      },
+    );
   }
 }

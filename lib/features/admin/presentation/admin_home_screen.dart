@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../notifications/presentation/widgets/notification_bell.dart';
 import '../../auth/infrastructure/firebase_auth_repo.dart';
+import '../../dashboard/presentation/screens/dashboard_screen.dart';
 
 class AdminHomeScreen extends ConsumerWidget {
   const AdminHomeScreen({super.key});
@@ -76,6 +77,31 @@ class AdminHomeScreen extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 24),
+            
+            // Dashboard preview
+            Row(
+              children: [
+                Text(
+                  'Dashboard',
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (context) => const DashboardScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.arrow_forward),
+                  label: const Text('View Full Dashboard'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
             
             // Quick actions
             Text(

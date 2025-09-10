@@ -40,6 +40,9 @@ mixin _$Enquiry {
   DateTime get updatedAt => throw _privateConstructorUsedError;
   String? get createdBy => throw _privateConstructorUsedError;
   String? get createdByName => throw _privateConstructorUsedError;
+  String? get source => throw _privateConstructorUsedError;
+  String? get location => throw _privateConstructorUsedError;
+  String? get notes => throw _privateConstructorUsedError;
 
   /// Serializes this Enquiry to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -75,6 +78,9 @@ abstract class $EnquiryCopyWith<$Res> {
     DateTime updatedAt,
     String? createdBy,
     String? createdByName,
+    String? source,
+    String? location,
+    String? notes,
   });
 }
 
@@ -112,6 +118,9 @@ class _$EnquiryCopyWithImpl<$Res, $Val extends Enquiry>
     Object? updatedAt = null,
     Object? createdBy = freezed,
     Object? createdByName = freezed,
+    Object? source = freezed,
+    Object? location = freezed,
+    Object? notes = freezed,
   }) {
     return _then(
       _value.copyWith(
@@ -191,6 +200,18 @@ class _$EnquiryCopyWithImpl<$Res, $Val extends Enquiry>
                 ? _value.createdByName
                 : createdByName // ignore: cast_nullable_to_non_nullable
                       as String?,
+            source: freezed == source
+                ? _value.source
+                : source // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            location: freezed == location
+                ? _value.location
+                : location // ignore: cast_nullable_to_non_nullable
+                      as String?,
+            notes: freezed == notes
+                ? _value.notes
+                : notes // ignore: cast_nullable_to_non_nullable
+                      as String?,
           )
           as $Val,
     );
@@ -225,6 +246,9 @@ abstract class _$$EnquiryImplCopyWith<$Res> implements $EnquiryCopyWith<$Res> {
     DateTime updatedAt,
     String? createdBy,
     String? createdByName,
+    String? source,
+    String? location,
+    String? notes,
   });
 }
 
@@ -261,6 +285,9 @@ class __$$EnquiryImplCopyWithImpl<$Res>
     Object? updatedAt = null,
     Object? createdBy = freezed,
     Object? createdByName = freezed,
+    Object? source = freezed,
+    Object? location = freezed,
+    Object? notes = freezed,
   }) {
     return _then(
       _$EnquiryImpl(
@@ -340,6 +367,18 @@ class __$$EnquiryImplCopyWithImpl<$Res>
             ? _value.createdByName
             : createdByName // ignore: cast_nullable_to_non_nullable
                   as String?,
+        source: freezed == source
+            ? _value.source
+            : source // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        location: freezed == location
+            ? _value.location
+            : location // ignore: cast_nullable_to_non_nullable
+                  as String?,
+        notes: freezed == notes
+            ? _value.notes
+            : notes // ignore: cast_nullable_to_non_nullable
+                  as String?,
       ),
     );
   }
@@ -368,6 +407,9 @@ class _$EnquiryImpl extends _Enquiry {
     required this.updatedAt,
     this.createdBy,
     this.createdByName,
+    this.source,
+    this.location,
+    this.notes,
   }) : super._();
 
   factory _$EnquiryImpl.fromJson(Map<String, dynamic> json) =>
@@ -415,10 +457,16 @@ class _$EnquiryImpl extends _Enquiry {
   final String? createdBy;
   @override
   final String? createdByName;
+  @override
+  final String? source;
+  @override
+  final String? location;
+  @override
+  final String? notes;
 
   @override
   String toString() {
-    return 'Enquiry(id: $id, customerName: $customerName, customerEmail: $customerEmail, customerPhone: $customerPhone, eventType: $eventType, status: $status, eventDate: $eventDate, eventLocation: $eventLocation, description: $description, assignedTo: $assignedTo, assignedToName: $assignedToName, estimatedBudget: $estimatedBudget, actualCost: $actualCost, isQuoteGenerated: $isQuoteGenerated, isInvoiceGenerated: $isInvoiceGenerated, createdAt: $createdAt, updatedAt: $updatedAt, createdBy: $createdBy, createdByName: $createdByName)';
+    return 'Enquiry(id: $id, customerName: $customerName, customerEmail: $customerEmail, customerPhone: $customerPhone, eventType: $eventType, status: $status, eventDate: $eventDate, eventLocation: $eventLocation, description: $description, assignedTo: $assignedTo, assignedToName: $assignedToName, estimatedBudget: $estimatedBudget, actualCost: $actualCost, isQuoteGenerated: $isQuoteGenerated, isInvoiceGenerated: $isInvoiceGenerated, createdAt: $createdAt, updatedAt: $updatedAt, createdBy: $createdBy, createdByName: $createdByName, source: $source, location: $location, notes: $notes)';
   }
 
   @override
@@ -461,7 +509,11 @@ class _$EnquiryImpl extends _Enquiry {
             (identical(other.createdBy, createdBy) ||
                 other.createdBy == createdBy) &&
             (identical(other.createdByName, createdByName) ||
-                other.createdByName == createdByName));
+                other.createdByName == createdByName) &&
+            (identical(other.source, source) || other.source == source) &&
+            (identical(other.location, location) ||
+                other.location == location) &&
+            (identical(other.notes, notes) || other.notes == notes));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -487,6 +539,9 @@ class _$EnquiryImpl extends _Enquiry {
     updatedAt,
     createdBy,
     createdByName,
+    source,
+    location,
+    notes,
   ]);
 
   /// Create a copy of Enquiry
@@ -524,6 +579,9 @@ abstract class _Enquiry extends Enquiry {
     required final DateTime updatedAt,
     final String? createdBy,
     final String? createdByName,
+    final String? source,
+    final String? location,
+    final String? notes,
   }) = _$EnquiryImpl;
   const _Enquiry._() : super._();
 
@@ -567,6 +625,12 @@ abstract class _Enquiry extends Enquiry {
   String? get createdBy;
   @override
   String? get createdByName;
+  @override
+  String? get source;
+  @override
+  String? get location;
+  @override
+  String? get notes;
 
   /// Create a copy of Enquiry
   /// with the given fields replaced by the non-null parameter values.

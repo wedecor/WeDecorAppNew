@@ -14,7 +14,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/login',
     redirect: (context, state) {
-      final authState = ref.read(authControllerProvider);
+      final authState = ref.watch(authControllerProvider);
       
       // If user is logged in, redirect to appropriate home based on role
       if (authState != null) {
@@ -39,7 +39,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         name: 'admin',
         builder: (context, state) => const AdminHomeScreen(),
         redirect: (context, state) {
-          final authState = ref.read(authControllerProvider);
+          final authState = ref.watch(authControllerProvider);
           
           // Check if user has admin access
           if (authState?.isAdmin != true) {

@@ -105,10 +105,7 @@ class AdminHomeScreen extends ConsumerWidget {
                     Icons.settings,
                     colorScheme.secondary,
                     () {
-                      // TODO: Navigate to dropdown management
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Dropdown management coming soon!')),
-                      );
+                      context.go('/admin/options');
                     },
                   ),
                   _buildActionCard(

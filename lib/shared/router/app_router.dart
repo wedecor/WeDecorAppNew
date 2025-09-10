@@ -7,6 +7,7 @@ import '../../features/staff/presentation/staff_home_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
 import '../../features/enquiries/presentation/screens/enquiry_list_screen.dart';
 import '../../features/enquiries/presentation/screens/enquiry_detail_screen.dart';
+import '../../features/options/presentation/screens/options_manager_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -57,6 +58,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 isAdmin: true,
               );
             },
+          ),
+          GoRoute(
+            path: 'options',
+            name: 'admin-options',
+            builder: (context, state) => const OptionsManagerScreen(),
           ),
         ],
       ),

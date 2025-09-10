@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/enquiry.dart';
 import '../../application/enquiry_controller.dart';
+import '../../../options/presentation/widgets/dynamic_dropdown.dart';
 
 class EnquiryForm extends ConsumerStatefulWidget {
   final Enquiry? enquiry;
@@ -214,19 +215,8 @@ class _EnquiryFormState extends ConsumerState<EnquiryForm> {
           ),
           const SizedBox(height: 16),
           
-          DropdownButtonFormField<String>(
+          EventTypeDropdown(
             value: _eventType,
-            decoration: const InputDecoration(
-              labelText: 'Event Type *',
-              border: OutlineInputBorder(),
-            ),
-            items: const [
-              DropdownMenuItem(value: 'wedding', child: Text('Wedding')),
-              DropdownMenuItem(value: 'corporate', child: Text('Corporate Event')),
-              DropdownMenuItem(value: 'birthday', child: Text('Birthday Party')),
-              DropdownMenuItem(value: 'anniversary', child: Text('Anniversary')),
-              DropdownMenuItem(value: 'other', child: Text('Other')),
-            ],
             onChanged: (value) {
               if (value != null) {
                 setState(() {
@@ -234,6 +224,7 @@ class _EnquiryFormState extends ConsumerState<EnquiryForm> {
                 });
               }
             },
+            validator: (value) => _validateRequired(value, 'Event type'),
           ),
           const SizedBox(height: 16),
           

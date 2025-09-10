@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/enquiry.dart';
 import '../../application/enquiry_controller.dart';
 import '../../../options/presentation/widgets/dynamic_dropdown.dart';
+import '../../../finance/presentation/widgets/financial_form.dart';
+import '../../../auth/application/auth_controller.dart';
+import '../../../auth/domain/user.dart';
 
 class EnquiryForm extends ConsumerStatefulWidget {
   final Enquiry? enquiry;
@@ -287,6 +290,30 @@ class _EnquiryFormState extends ConsumerState<EnquiryForm> {
             validator: _validateBudget,
           ),
           const SizedBox(height: 24),
+          
+          // Financial section (Admin only)
+          Consumer(
+            builder: (context, ref, child) {
+              final authState = ref.watch(authControllerProvider);
+              final isAdmin = authState?.role == UserRole.admin;
+              
+              if (!isAdmin) return const SizedBox.shrink();
+              
+              return Column(
+                children: [
+                  const Divider(),
+                  const SizedBox(height: 16),
+                  FinancialForm(
+                    enquiryId: widget.enquiry?.id ?? '',
+                    onSaved: () {
+                      // Handle financial data saved
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                ],
+              );
+            },
+          ),
           
           // Submit Button
           FilledButton(

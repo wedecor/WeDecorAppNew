@@ -7,6 +7,11 @@ import '../../domain/activity_log.dart';
 import '../widgets/activity_log_item.dart';
 import '../widgets/status_update_dialog.dart';
 import '../widgets/assignment_dialog.dart';
+import '../../../finance/presentation/widgets/financial_summary.dart';
+import '../../../finance/presentation/widgets/estimate_badge.dart';
+import '../../../finance/application/financial_controller.dart';
+import '../../../auth/application/auth_controller.dart';
+import '../../../auth/domain/user.dart';
 
 class EnquiryDetailScreen extends ConsumerWidget {
   final String enquiryId;
@@ -53,6 +58,8 @@ class EnquiryDetailScreen extends ConsumerWidget {
       body: Consumer(
         builder: (context, ref, child) {
           final enquiryAsync = ref.watch(enquiryByIdProvider(enquiryId));
+          final authState = ref.watch(authControllerProvider);
+          final isAdmin = authState?.role == UserRole.admin;
 
           return enquiryAsync.when(
             data: (enquiry) {
@@ -86,6 +93,8 @@ class EnquiryDetailScreen extends ConsumerWidget {
                     _buildStatusCard(context, enquiry, theme, colorScheme),
                     const SizedBox(height: 16),
                     _buildAssignmentCard(context, enquiry, theme, colorScheme),
+                    const SizedBox(height: 16),
+                    _buildFinancialSection(context, ref, enquiry, theme, colorScheme, isAdmin),
                     const SizedBox(height: 16),
                     _buildActivityLogSection(context, ref, enquiry, theme, colorScheme),
                   ],
@@ -460,5 +469,63 @@ class EnquiryDetailScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildFinancialSection(
+    BuildContext context,
+    WidgetRef ref,
+    Enquiry enquiry,
+    ThemeData theme,
+    ColorScheme colorScheme,
+    bool isAdmin,
+  ) {
+    if (isAdmin) {
+      return FinancialSummaryWidget(
+        enquiryId: enquiry.id,
+        showFullDetails: true,
+      );
+    } else {
+      // For staff, show only estimate badge
+      return Consumer(
+        builder: (context, ref, child) {
+          final financialDataAsync = ref.watch(financialDataByEnquiryIdProvider(enquiry.id));
+          
+          return financialDataAsync.when(
+            data: (financialData) {
+              if (financialData == null) {
+                return const SizedBox.shrink();
+              }
+              
+              return Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: colorScheme.surfaceVariant,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.assessment,
+                      color: colorScheme.primary,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      'Estimate: ',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    EstimateBadgeWidget(amount: financialData.totalAmount),
+                  ],
+                ),
+              );
+            },
+            loading: () => const SizedBox.shrink(),
+            error: (error, stack) => const SizedBox.shrink(),
+          );
+        },
+      );
+    }
   }
 }

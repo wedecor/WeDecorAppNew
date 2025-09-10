@@ -96,10 +96,7 @@ class StaffHomeScreen extends ConsumerWidget {
                     Icons.assignment,
                     colorScheme.primary,
                     () {
-                      // TODO: Navigate to my enquiries
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('My enquiries coming soon!')),
-                      );
+                      context.go('/staff/enquiries');
                     },
                   ),
                   _buildActionCard(
@@ -108,10 +105,7 @@ class StaffHomeScreen extends ConsumerWidget {
                     Icons.add_circle,
                     colorScheme.secondary,
                     () {
-                      // TODO: Navigate to create enquiry
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Create enquiry coming soon!')),
-                      );
+                      context.go('/staff/enquiries');
                     },
                   ),
                   _buildActionCard(

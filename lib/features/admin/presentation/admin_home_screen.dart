@@ -96,10 +96,7 @@ class AdminHomeScreen extends ConsumerWidget {
                     Icons.list_alt,
                     colorScheme.primary,
                     () {
-                      // TODO: Navigate to enquiries list
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Enquiries list coming soon!')),
-                      );
+                      context.go('/admin/enquiries');
                     },
                   ),
                   _buildActionCard(

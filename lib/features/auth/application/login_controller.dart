@@ -29,8 +29,6 @@ class LoginController extends _$LoginController {
 
       if (user != null) {
         state = LoginState.success(user);
-        // Refresh the auth controller to update the current user
-        ref.read(authControllerProvider.notifier).refreshUser();
       } else {
         state = const LoginState.failure(AuthFailure.unknown('Sign in failed'));
       }

@@ -5,6 +5,7 @@ import '../../features/auth/presentation/login_screen.dart';
 import '../../features/admin/presentation/admin_home_screen.dart';
 import '../../features/staff/presentation/staff_home_screen.dart';
 import '../../features/auth/application/auth_controller.dart';
+import '../../features/enquiries/presentation/screens/enquiry_list_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -43,11 +44,35 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           }
           return null;
         },
+        routes: [
+          GoRoute(
+            path: 'enquiries',
+            name: 'admin-enquiries',
+            builder: (context, state) {
+              final status = state.uri.queryParameters['status'];
+              return EnquiryListScreen(
+                title: status != null ? 'Enquiries - ${status.toUpperCase()}' : 'All Enquiries',
+                filterStatus: status,
+                isAdmin: true,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/staff',
         name: 'staff',
         builder: (context, state) => const StaffHomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'enquiries',
+            name: 'staff-enquiries',
+            builder: (context, state) => const EnquiryListScreen(
+              title: 'My Enquiries',
+              isAdmin: false,
+            ),
+          ),
+        ],
       ),
     ],
   );
